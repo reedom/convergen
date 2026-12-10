@@ -23,7 +23,7 @@ jobs:
         os: [ubuntu-latest]
     name: test
     steps:
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
           go-version: ${{ matrix.go }}
       - name: Get Go cache paths
@@ -33,7 +33,7 @@ jobs:
           echo "::set-output name=cache::$(go env GOCACHE)"
           echo "::set-output name=modcache::$(go env GOMODCACHE)"
       - name: Set up Go cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           key: |-
             ${{ inputs.cache-key-prefix }}-${{ runner.os }}-${{ runner.go }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -44,9 +44,10 @@ jobs:
             ${{ steps.go-cache.outputs.cache }}
             ${{ steps.go-cache.outputs.modcache }}
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Run test
         run: |
           make test
